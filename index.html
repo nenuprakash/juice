@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLÉA — Cold-Pressed Organic Juicery</title>
+  <meta name="description" content="100% organic, raw, cold-pressed juices crafted every morning with zero added sugar. Shop single bottles or build your custom 6-pack." />
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Modern Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- Top Promo Banner -->
+  <div class="promo-bar text-center py-2 px-3" id="promoBar">
+    <div class="container d-flex justify-content-center align-items-center gap-2 position-relative">
+      <span class="promo-dot"></span>
+      <p class="mb-0 small fw-medium">
+        Cold-pressed daily at 5 AM &middot; Use code <button type="button" class="btn-copy-code" id="copyPromoBtn" title="Click to copy code">FRESH15</button> for 15% off &middot; Free chilled delivery over $45
+      </p>
+      <button type="button" class="btn-close btn-close-white btn-close-sm position-absolute end-0 me-2" id="closePromoBtn" aria-label="Close banner"></button>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top modern-navbar" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <span class="brand-mark d-inline-flex align-items-center justify-content-center">
+          <i class="bi bi-droplet-half"></i>
+        </span>
+        <span class="brand-text">SOLÉA</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <a href="#build-box" class="btn btn-outline-dark btn-sm rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
+          <i class="bi bi-box2-heart"></i> Build 6-Pack
+        </a>
+        <button class="btn btn-cart position-relative rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+          <i class="bi bi-bag"></i>
+          <span class="d-none d-sm-inline fw-semibold">Bag</span>
+          <span class="cart-badge badge rounded-pill" id="cartCount">0</span>
+        </button>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-lg-3 py-3 py-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#menu">Juices</a></li>
+          <li class="nav-item"><a class="nav-link" href="#build-box">Box Builder</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">Cold-Press</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mood-finder">Mood Finder</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section overflow-hidden" id="hero">
+    <div class="hero-ambient-blob blob-1"></div>
+    <div class="hero-ambient-blob blob-2"></div>
+    <div class="container position-relative py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-up">
+          <div class="eyebrow-pill d-inline-flex align-items-center gap-2 mb-4">
+            <span class="pulse-dot"></span>
+            <span>100% Organic &middot; Unpasteurized &middot; Zero Sugar Added</span>
+          </div>
+          <h1 class="hero-title mb-4">
+            Pure Orchard Energy, <span class="text-gradient fst-italic">Cold-Pressed</span> Daily.
+          </h1>
+          <p class="hero-subtitle mb-4">
+            Small-batch botanical elixirs hydraulic-pressed at 4&deg;C to lock in living enzymes, bright citrus notes, and vibrant phytonutrients&mdash;bottled in reusable glass every dawn.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="#menu" class="btn btn-primary-citrus btn-lg rounded-pill px-4 py-3 d-inline-flex align-items-center gap-2">
+              Explore the Menu <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#build-box" class="btn btn-glass btn-lg rounded-pill px-4 py-3 d-inline-flex align-items-center gap-2">
+              <i class="bi bi-grid-3x2-gap"></i> Build Custom 6-Pack
+            </a>
+          </div>
+
+          <!-- Hero Micro Stats -->
+          <div class="row g-3 hero-stats pt-3 border-top border-dark-subtle">
+            <div class="col-4">
+              <div class="stat-val" data-count="1.8" data-suffix=" kg">1.8 kg</div>
+              <div class="stat-label">Produce per bottle</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-val" data-count="0" data-suffix=" g">0 g</div>
+              <div class="stat-label">Added cane sugar</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-val" data-count="24" data-suffix=" hrs">24 hrs</div>
+              <div class="stat-label">Harvest to doorstep</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-visual-wrapper reveal-up" style="animation-delay: 0.12s;">
+            <div class="hero-image-card">
+              <img src="assets/images/hero-juice.jpg" alt="Assorted chilled glass bottles of cold-pressed organic juices with fresh fruit" class="img-fluid hero-img" />
+              <!-- Floating Glass Cards -->
+              <div class="floating-badge floating-top">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-icon bg-success-subtle text-success"><i class="bi bi-leaf-fill"></i></span>
+                  <div>
+                    <div class="fw-bold small lh-sm">10-Ton Cold Press</div>
+                    <div class="text-muted extra-small">5x living enzymes</div>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-badge floating-bottom">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="rating-pill"><i class="bi bi-star-fill text-warning me-1"></i>4.9</div>
+                  <div>
+                    <div class="fw-bold small lh-sm">2,400+ Morning Rituals</div>
+                    <div class="text-muted extra-small">Fresh batch ships at 6 AM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Botanical Marquee Strip -->
+  <div class="marquee-strip py-3">
+    <div class="marquee-track">
+      <span><i class="bi bi-stars"></i> RAW LIVING ENZYMES</span>
+      <span><i class="bi bi-snow2"></i> PRESSED AT 4&deg;C</span>
+      <span><i class="bi bi-recycle"></i> REUSABLE GLASS BOTTLES</span>
+      <span><i class="bi bi-brightness-high"></i> LOCAL ORGANIC FARMS</span>
+      <span><i class="bi bi-shield-check"></i> HPP-FREE &amp; UNPASTEURIZED</span>
+      <span><i class="bi bi-droplet"></i> ZERO WATER DILUTION</span>
+      <!-- Duplicate for seamless loop -->
+      <span><i class="bi bi-stars"></i> RAW LIVING ENZYMES</span>
+      <span><i class="bi bi-snow2"></i> PRESSED AT 4&deg;C</span>
+      <span><i class="bi bi-recycle"></i> REUSABLE GLASS BOTTLES</span>
+      <span><i class="bi bi-brightness-high"></i> LOCAL ORGANIC FARMS</span>
+      <span><i class="bi bi-shield-check"></i> HPP-FREE &amp; UNPASTEURIZED</span>
+      <span><i class="bi bi-droplet"></i> ZERO WATER DILUTION</span>
+    </div>
+  </div>
+
+  <!-- Signature Juices Menu Section -->
+  <section class="section-pad" id="menu">
+    <div class="container">
+      <div class="row align-items-end g-4 mb-5">
+        <div class="col-lg-6">
+          <span class="section-tag">Daily Cold-Pressed Menu</span>
+          <h2 class="section-title mt-2 mb-0">Pressed Fresh at Dawn.<br />Crafted for Every Ritual.</h2>
+        </div>
+        <div class="col-lg-6">
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end align-items-center">
+            <div class="search-box position-relative flex-grow-1 flex-sm-grow-0">
+              <i class="bi bi-search search-icon"></i>
+              <input type="text" class="form-control rounded-pill ps-5" id="juiceSearch" placeholder="Search ingredient or flavor..." />
+            </div>
+            <select class="form-select rounded-pill w-auto" id="juiceSort" aria-label="Sort juices">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="cal-asc">Calories: Lowest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="d-flex flex-wrap gap-2 mb-4" id="categoryFilters" role="tablist">
+        <button class="btn filter-pill active" data-filter="all">All Blends</button>
+        <button class="btn filter-pill" data-filter="greens"><i class="bi bi-leaf me-1"></i>Detox Greens</button>
+        <button class="btn filter-pill" data-filter="citrus"><i class="bi bi-brightness-high me-1"></i>Citrus Boost</button>
+        <button class="btn filter-pill" data-filter="berry"><i class="bi bi-heart-pulse me-1"></i>Berry Glow</button>
+        <button class="btn filter-pill" data-filter="tropical"><i class="bi bi-sun me-1"></i>Tropical</button>
+        <button class="btn filter-pill" data-filter="bundles"><i class="bi bi-box-seam me-1"></i>Cleanse Packs</button>
+      </div>
+
+      <!-- Dynamic Juice Grid (Populated & Managed via jQuery) -->
+      <div class="row g-4" id="juiceGrid"></div>
+
+      <!-- Empty Search State -->
+      <div class="text-center py-5 d-none" id="emptyMenuState">
+        <div class="empty-icon mx-auto mb-3"><i class="bi bi-cup-straw"></i></div>
+        <h4 class="fw-bold">No blends match that search</h4>
+        <p class="text-muted mb-3">Try searching for "ginger", "kale", "mango", or reset your filters.</p>
+        <button class="btn btn-outline-dark rounded-pill px-4" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Custom 6-Pack Builder -->
+  <section class="section-pad bg-warm-sand" id="build-box">
+    <div class="container">
+      <div class="box-builder-shell p-4 p-lg-5">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="section-tag">Interactive Bundle &middot; Save 15%</span>
+            <h2 class="section-title mt-2 mb-3">Build Your Custom 6-Pack</h2>
+            <p class="text-muted mb-4">
+              Mix and match any 6 cold-pressed bottles for your week. Automatically unlocks <strong>15% bundle savings</strong> and complimentary chilled doorstep delivery.
+            </p>
+
+            <!-- Quick Pick Flavors for Box -->
+            <div class="row g-2 mb-4" id="boxFlavorPicker">
+              <!-- Populated by jQuery -->
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3" id="autoFillBoxBtn">
+                <i class="bi bi-magic me-1"></i> Chef's Mix (Auto-Fill)
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="clearBoxBtn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Clear Tray
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="tray-card p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h5 class="fw-bold mb-0">Your Chilled 6-Pack Tray</h5>
+                  <small class="text-muted" id="boxProgressLabel">0 of 6 bottles selected</small>
+                </div>
+                <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">15% Bundle Discount</span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="progress box-progress mb-4" role="progressbar" aria-label="6-pack progress">
+                <div class="progress-bar" id="boxProgressBar" style="width: 0%"></div>
+              </div>
+
+              <!-- 6 Visual Slots -->
+              <div class="row g-2 mb-4" id="boxSlots">
+                <!-- 6 slots rendered by jQuery -->
+              </div>
+
+              <!-- Box Summary & Action -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 border-top gap-3">
+                <div>
+                  <div class="small text-muted">Bundle Price (15% Off)</div>
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span class="fs-3 fw-bold text-dark" id="boxFinalPrice">$0.00</span>
+                    <span class="text-muted text-decoration-line-through small d-none" id="boxOriginalPrice">$0.00</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary-citrus rounded-pill px-4 py-3 fw-semibold" id="addBoxToCartBtn" disabled>
+                  Add 6-Pack to Bag <i class="bi bi-bag-plus ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cold-Press Craftsmanship Bento Grid -->
+  <section class="section-pad" id="process">
+    <div class="container">
+      <div class="text-center max-w-650 mx-auto mb-5">
+        <span class="section-tag">Why Cold-Pressed Matters</span>
+        <h2 class="section-title mt-2">Zero Heat. Zero Shortcuts.<br />Maximum Living Nutrition.</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="bento-card bento-dark h-100 p-4 p-lg-5 d-flex flex-column justify-content-between">
+            <div>
+              <span class="bento-chip mb-3 d-inline-block"><i class="bi bi-moisture me-1"></i> Hydraulic Extraction</span>
+              <h3 class="bento-heading text-white mb-3">10 Tons of Gentle Pressure at 4&deg;C</h3>
+              <p class="text-white-50 mb-4">
+                Unlike centrifugal juicers whose spinning blades generate heat and oxidize delicate vitamins, our hydraulic press gently squeezes every drop from organic leaves, roots, and citrus without introducing oxygen.
+              </p>
+            </div>
+            <div class="row g-3 pt-3 border-top border-light border-opacity-10">
+              <div class="col-4">
+                <div class="fs-2 fw-bold text-lime counter-num" data-target="5">0</div>
+                <div class="small text-white-50">x more enzymes</div>
+              </div>
+              <div class="col-4">
+                <div class="fs-2 fw-bold text-lime counter-num" data-target="72">0</div>
+                <div class="small text-white-50">hrs peak vitality</div>
+              </div>
+              <div class="col-4">
+                <div class="fs-2 fw-bold text-lime counter-num" data-target="100">0</div>
+                <div class="small text-white-50">% organic harvest</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-4 h-100">
+            <div class="col-12">
+              <div class="bento-card bento-citrus p-4 d-flex align-items-center justify-content-between gap-4">
+                <div>
+                  <span class="bento-chip-dark mb-2 d-inline-block">Dawn Harvest</span>
+                  <h4 class="fw-bold mb-2">Farm-to-Bottle in Under 24 Hours</h4>
+                  <p class="mb-0 small opacity-85">We partner directly with regenerative orchards within 120 miles so your greens are crisp, never warehouse-stored.</p>
+                </div>
+                <div class="bento-icon-circle flex-shrink-0">
+                  <i class="bi bi-truck"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="bento-card bento-sage p-4 h-100">
+                <div class="bento-icon-sm mb-3"><i class="bi bi-recycle"></i></div>
+                <h5 class="fw-bold mb-2">Closed-Loop Glass</h5>
+                <p class="small text-muted mb-0">Return 6 rinsed glass bottles on your next delivery and get $6 credit automatically.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="bento-card bento-cream p-4 h-100">
+                <div class="bento-icon-sm mb-3"><i class="bi bi-shield-check"></i></div>
+                <h5 class="fw-bold mb-2">Never HPP Treated</h5>
+                <p class="small text-muted mb-0">No high-pressure heat or pasteurization&mdash;just pure raw flavor delivered chilled.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mood & Ritual Finder -->
+  <section class="section-pad bg-botanical text-white" id="mood-finder">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="section-tag tag-light">Personalized Pairing</span>
+          <h2 class="section-title text-white mt-2 mb-3">What Does Your Body Crave Today?</h2>
+          <p class="text-white-50 mb-4">Select your wellness goal and we will match you with today's ideal cold-pressed elixir.</p>
+
+          <div class="d-grid gap-2" id="moodOptions">
+            <button type="button" class="mood-btn active" data-mood="focus">
+              <span class="d-flex align-items-center gap-3">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span><strong>Morning Focus</strong><small class="d-block opacity-75">Clean energy without the coffee crash</small></span>
+              </span>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="mood-btn" data-mood="detox">
+              <span class="d-flex align-items-center gap-3">
+                <i class="bi bi-leaf-fill"></i>
+                <span><strong>Deep Alkalize</strong><small class="d-block opacity-75">Chlorophyll-rich leafy green reset</small></span>
+              </span>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="mood-btn" data-mood="glow">
+              <span class="d-flex align-items-center gap-3">
+                <i class="bi bi-stars"></i>
+                <span><strong>Antioxidant Glow</strong><small class="d-block opacity-75">Polyphenols for skin &amp; recovery</small></span>
+              </span>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="mood-btn" data-mood="immunity">
+              <span class="d-flex align-items-center gap-3">
+                <i class="bi bi-sun-fill"></i>
+                <span><strong>Golden Immunity</strong><small class="d-block opacity-75">Anti-inflammatory turmeric &amp; citrus</small></span>
+              </span>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="mood-result-card p-4 p-lg-5" id="moodResultCard">
+            <!-- Populated dynamically by jQuery -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Carousel / Grid -->
+  <section class="section-pad" id="reviews">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+        <div>
+          <span class="section-tag">Community Love</span>
+          <h2 class="section-title mt-2 mb-0">4.9/5 Across 2,400+ Reviews</h2>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-dark rounded-circle review-nav-btn" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev" aria-label="Previous reviews">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button class="btn btn-outline-dark rounded-circle review-nav-btn" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next" aria-label="Next reviews">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"Emerald Canopy completely replaced my afternoon espresso. It's crisp, lightly sweet from green apple, and never grassy."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle">AM</div>
+                    <div>
+                      <div class="fw-bold small">Ananya Mehta</div>
+                      <div class="text-muted extra-small">Verified 6-Pack Subscriber</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"You can taste the difference from day one. Blood Orange Zing has a real ginger kick that wakes you up right out of the fridge."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle bg-citrus">LR</div>
+                    <div>
+                      <div class="fw-bold small">Lucas Rivera</div>
+                      <div class="text-muted extra-small">Marathon Runner</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"Love the glass bottle return credit! The packaging arrives ice-cold at 7 AM sharp and Ruby Hibiscus tastes like summer."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle bg-berry">SK</div>
+                    <div>
+                      <div class="fw-bold small">Sophia Kim</div>
+                      <div class="text-muted extra-small">Verified Buyer</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"Golden Tropic is liquid sunshine. Knowing there is zero added sugar and zero pasteurization makes it a staple for our family."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle bg-gold">DN</div>
+                    <div>
+                      <div class="fw-bold small">Dev Nair</div>
+                      <div class="text-muted extra-small">Nutrition Coach</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"Did the 4-bottle Daily Reset and felt lighter, hydrated, and super clear-headed all week. Will definitely reorder."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle">EC</div>
+                    <div>
+                      <div class="fw-bold small">Elena Cruz</div>
+                      <div class="text-muted extra-small">Studio Designer</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="review-card p-4 h-100">
+                  <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                  <p class="mb-4">"The custom 6-pack builder makes ordering effortless. My favorite combo is 3 Emerald Canopy and 3 Blood Orange Zing."</p>
+                  <div class="d-flex align-items-center gap-3 mt-auto">
+                    <div class="avatar-circle bg-citrus">MT</div>
+                    <div>
+                      <div class="fw-bold small">Marcus Thorne</div>
+                      <div class="text-muted extra-small">Verified 6-Pack Subscriber</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA Section -->
+  <section class="section-pad pt-0">
+    <div class="container">
+      <div class="newsletter-banner p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="section-tag">Fresh Drops &amp; Seasonal Harvests</span>
+            <h2 class="section-title mt-2 mb-2">Join the Morning Pour Club</h2>
+            <p class="text-muted mb-0">Get early access to limited orchard harvests and an instant 15% welcome code.</p>
+          </div>
+          <div class="col-lg-6">
+            <form id="newsletterForm" class="needs-validation" novalidate>
+              <div class="input-group input-group-lg newsletter-input-group">
+                <input type="email" class="form-control border-0 bg-transparent ps-4" id="newsletterEmail" placeholder="Enter your email address" required />
+                <button class="btn btn-primary-citrus rounded-pill px-4 m-1 fw-semibold" type="submit">
+                  Get 15% Off
+                </button>
+              </div>
+              <div class="small text-danger mt-2 d-none" id="newsletterError">Please enter a valid email address.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-5 border-bottom border-light border-opacity-10">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center gap-2 text-white mb-3" href="#hero">
+            <span class="brand-mark d-inline-flex align-items-center justify-content-center">
+              <i class="bi bi-droplet-half"></i>
+            </span>
+            <span class="brand-text">SOLÉA</span>
+          </a>
+          <p class="text-white-50 small mb-3">
+            Cold-pressed organic juicery crafting living botanical elixirs every morning in reusable glass.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#hero" class="social-pill" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#hero" class="social-pill" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="#hero" class="social-pill" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h6 class="text-white fw-semibold mb-3">Shop</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#menu">All Juices</a></li>
+            <li><a href="#build-box">Custom 6-Pack</a></li>
+            <li><a href="#mood-finder">Mood Finder</a></li>
+            <li><a href="#process">Our Process</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white fw-semibold mb-3">Juicery Bar</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#reviews">Customer Stories</a></li>
+            <li><a href="#process">Bottle Returns</a></li>
+            <li><a href="#process">Farm Partners</a></li>
+            <li><a href="#newsletterForm">Wholesale</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Flagship Tasting Bar</h6>
+          <p class="text-white-50 small mb-1"><i class="bi bi-geo-alt me-2 text-lime"></i>418 Orchard Way, Suite 102</p>
+          <p class="text-white-50 small mb-1"><i class="bi bi-clock me-2 text-lime"></i>Daily: 6:30 AM &ndash; 7:00 PM</p>
+          <p class="text-white-50 small mb-0"><i class="bi bi-envelope me-2 text-lime"></i>hello@soleajuicery.com</p>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-4 gap-2">
+        <p class="small text-white-50 mb-0">&copy; 2026 SOLÉA Cold-Pressed Juicery. Crafted fresh daily.</p>
+        <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" id="backToTopBtn">
+          Back to top <i class="bi bi-arrow-up ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal fade" id="juiceModal" tabindex="-1" aria-labelledby="juiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modern-modal overflow-hidden">
+        <div class="modal-body p-0">
+          <button type="button" class="btn-close modal-close-floating" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="row g-0">
+            <div class="col-md-5 modal-img-pane d-flex align-items-center justify-content-center p-4">
+              <img src="" alt="" id="modalJuiceImg" class="img-fluid rounded-4" />
+            </div>
+            <div class="col-md-7 p-4 p-lg-5">
+              <span class="badge rounded-pill mb-2" id="modalJuiceCategory"></span>
+              <h3 class="fw-bold mb-2" id="modalJuiceName"></h3>
+              <p class="text-muted small mb-3" id="modalJuiceDesc"></p>
+
+              <div class="mb-3">
+                <div class="extra-small text-uppercase fw-bold text-muted mb-1">Cold-Pressed Ingredients</div>
+                <div class="d-flex flex-wrap gap-1" id="modalJuiceIngredients"></div>
+              </div>
+
+              <!-- Nutrition Highlights -->
+              <div class="row g-2 mb-4 p-3 rounded-4 bg-light">
+                <div class="col-4 text-center">
+                  <div class="fw-bold" id="modalCalories">110</div>
+                  <div class="extra-small text-muted">Calories</div>
+                </div>
+                <div class="col-4 text-center border-start border-end">
+                  <div class="fw-bold" id="modalVitC">180%</div>
+                  <div class="extra-small text-muted">Vitamin C</div>
+                </div>
+                <div class="col-4 text-center">
+                  <div class="fw-bold" id="modalSugar">9g</div>
+                  <div class="extra-small text-muted">Fruit Sugar</div>
+                </div>
+              </div>
+
+              <!-- Size Selector -->
+              <div class="mb-4">
+                <div class="extra-small text-uppercase fw-bold text-muted mb-2">Bottle Size</div>
+                <div class="btn-group w-100" role="group" id="modalSizeGroup">
+                  <input type="radio" class="btn-check" name="modalSize" id="size250" value="250ml" checked />
+                  <label class="btn btn-outline-dark rounded-start-pill" for="size250">250ml Standard</label>
+                  <input type="radio" class="btn-check" name="modalSize" id="size500" value="500ml" />
+                  <label class="btn btn-outline-dark rounded-end-pill" for="size500">500ml Share (+ $3.50)</label>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="qty-stepper d-inline-flex align-items-center">
+                  <button type="button" class="btn btn-sm" id="modalQtyMinus"><i class="bi bi-dash"></i></button>
+                  <span class="px-3 fw-bold" id="modalQtyVal">1</span>
+                  <button type="button" class="btn btn-sm" id="modalQtyPlus"><i class="bi bi-plus"></i></button>
+                </div>
+                <button type="button" class="btn btn-primary-citrus rounded-pill flex-grow-1 py-2 fw-semibold" id="modalAddToCartBtn">
+                  Add to Bag &middot; <span id="modalPriceDisplay">$8.50</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Offcanvas -->
+  <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom px-4 py-3">
+      <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart text-citrus"></i> Your Chilled Bag
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-4">
+      <!-- Free Shipping Progress -->
+      <div class="shipping-meter p-3 rounded-4 mb-3">
+        <div class="small fw-medium mb-2" id="shippingText">Add $45.00 for free chilled delivery</div>
+        <div class="progress" style="height: 6px;">
+          <div class="progress-bar bg-success" id="shippingProgress" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="flex-grow-1 overflow-auto pe-1" id="cartItemsContainer">
+        <!-- Populated by jQuery -->
+      </div>
+
+      <!-- Promo & Totals -->
+      <div class="border-top pt-3 mt-3" id="cartFooter">
+        <div class="input-group input-group-sm mb-3">
+          <input type="text" class="form-control rounded-start-pill ps-3" id="promoCodeInput" placeholder="Promo code (try FRESH15)" />
+          <button class="btn btn-outline-dark rounded-end-pill px-3" type="button" id="applyPromoBtn">Apply</button>
+        </div>
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="text-muted">Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="d-flex justify-content-between small text-success mb-1 d-none" id="cartDiscountRow">
+          <span>Promo Discount (<span id="appliedPromoLabel"></span>)</span>
+          <span id="cartDiscount">-$0.00</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">Chilled Delivery</span>
+          <span id="cartShipping">$5.00</span>
+        </div>
+        <div class="d-flex justify-content-between fs-5 fw-bold mb-3 pt-2 border-top">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button type="button" class="btn btn-primary-citrus w-100 rounded-pill py-3 fw-semibold" id="checkoutBtn">
+          Complete Morning Order <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modern-modal text-center p-4 p-lg-5">
+        <div class="success-check mx-auto mb-3"><i class="bi bi-check-lg"></i></div>
+        <h3 class="fw-bold mb-2">Your Juices Are Queued for Dawn!</h3>
+        <p class="text-muted mb-3">
+          Order <strong id="orderNumberDisplay">#SL-1042</strong> is confirmed. We will cold-press your batch at 5:00 AM and deliver chilled to your door.
+        </p>
+        <div class="p-3 rounded-4 bg-light small mb-4">
+          Estimated Chilled Arrival: <strong>Tomorrow, 7:00 AM &ndash; 9:00 AM</strong>
+        </div>
+        <button type="button" class="btn btn-dark rounded-pill px-4 py-2" data-bs-dismiss="modal">Back to SOLÉA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2" id="toastMessage">
+          <i class="bi bi-check-circle-fill text-lime"></i>
+          <span>Added to your bag!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery 3.7.1 & Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom Interactive Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
